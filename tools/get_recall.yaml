@@ -1,0 +1,24 @@
+identity:
+  name: get_recall
+  author: biomixa
+  label:
+    en_US: Get Recall by Number
+  description:
+    en_US: Look up one FDA food or supplement recall record by its recall number.
+description:
+  human:
+    en_US: Look up one FDA food or dietary supplement recall record by its recall number, for example F-0123-2026 or H-1194-2026.
+  llm: "Get the full openFDA food enforcement record for one recall number (format like F-0123-2026 or H-1194-2026), including lot codes and distribution pattern."
+parameters:
+  - name: recall_number
+    type: string
+    required: true
+    label:
+      en_US: Recall number
+    human_description:
+      en_US: For example H-1194-2026
+    llm_description: The FDA recall number, like F-0123-2026.
+    form: llm
+extra:
+  python:
+    source: tools/get_recall.py
