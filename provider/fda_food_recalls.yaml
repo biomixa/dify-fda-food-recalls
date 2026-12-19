@@ -8,8 +8,7 @@ identity:
   icon: icon.svg
   tags:
     - search
-    - utilities
-    - medical
+    - news
 tools:
   - tools/search_recalls.yaml
   - tools/get_recall.yaml

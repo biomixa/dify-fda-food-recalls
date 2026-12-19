@@ -10,8 +10,7 @@ description:
 icon: icon.svg
 tags:
   - search
-  - utilities
-  - medical
+  - news
 resource:
   memory: 134217728
   permission:
