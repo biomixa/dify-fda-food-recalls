@@ -1,0 +1,29 @@
+identity:
+  author: biomixa
+  name: fda_food_recalls
+  label:
+    en_US: FDA Food & Supplement Recalls
+  description:
+    en_US: "Recall records for foods and dietary supplements from the public openFDA food enforcement API. Works without a key; an optional free openFDA API key raises the daily request limit."
+  icon: icon.svg
+  tags:
+    - search
+    - utilities
+    - medical
+tools:
+  - tools/search_recalls.yaml
+  - tools/get_recall.yaml
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: openFDA API key (optional)
+    placeholder:
+      en_US: Leave blank to use openFDA without a key
+    help:
+      en_US: "Without a key openFDA allows 1,000 requests per day per IP address. A free key from open.fda.gov raises this to 120,000 per day."
+    url: https://open.fda.gov/apis/authentication/
+extra:
+  python:
+    source: provider/fda_food_recalls.py
