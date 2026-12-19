@@ -1,0 +1,83 @@
+identity:
+  name: search_recalls
+  author: biomixa
+  label:
+    en_US: Search Recalls
+  description:
+    en_US: Search FDA food and dietary supplement recall records, newest first.
+description:
+  human:
+    en_US: Search FDA recall records for foods and dietary supplements by product, ingredient, reason or company. Filter by recall class and status.
+  llm: "Search FDA food and dietary supplement recall (enforcement) records from openFDA, newest report first. The query is matched as a phrase against the product description, the reason for recall and the recalling firm. Returns recall number, class, status, dates, firm, product, reason and lot codes. One recall event often has several records, one per size or flavor."
+parameters:
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: Product, ingredient or reason
+    human_description:
+      en_US: "A word or phrase, for example: protein powder, kratom, salmonella, undeclared milk"
+    llm_description: A word or short phrase matched against product description, reason for recall and firm name. Leave empty to list the newest recalls.
+    form: llm
+  - name: firm
+    type: string
+    required: false
+    label:
+      en_US: Company
+    human_description:
+      en_US: Only recalls by this recalling firm
+    llm_description: Optional recalling firm name to filter by.
+    form: llm
+  - name: classification
+    type: select
+    required: false
+    label:
+      en_US: Recall class
+    human_description:
+      en_US: "Class I is the most serious: a reasonable probability of serious health problems."
+    llm_description: Optional FDA recall class filter.
+    form: llm
+    options:
+      - value: Class I
+        label:
+          en_US: Class I
+      - value: Class II
+        label:
+          en_US: Class II
+      - value: Class III
+        label:
+          en_US: Class III
+  - name: status
+    type: select
+    required: false
+    label:
+      en_US: Status
+    human_description:
+      en_US: Recall status in the FDA record
+    llm_description: Optional recall status filter.
+    form: llm
+    options:
+      - value: Ongoing
+        label:
+          en_US: Ongoing
+      - value: Completed
+        label:
+          en_US: Completed
+      - value: Terminated
+        label:
+          en_US: Terminated
+  - name: limit
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 50
+    label:
+      en_US: Max results
+    human_description:
+      en_US: 1 to 50
+    llm_description: Number of records to return, 1 to 50.
+    form: form
+extra:
+  python:
+    source: tools/search_recalls.py
