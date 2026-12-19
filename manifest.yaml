@@ -1,0 +1,39 @@
+version: 0.1.0
+type: plugin
+author: biomixa
+contact: biomixastore@gmail.com
+name: fda_food_recalls
+label:
+  en_US: FDA Food & Supplement Recalls
+description:
+  en_US: "Search FDA recall records for foods and dietary supplements (openFDA food enforcement data) by product, ingredient, reason or company, filter by recall class and status, and look up one recall by its number."
+icon: icon.svg
+tags:
+  - search
+  - utilities
+  - medical
+resource:
+  memory: 134217728
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/fda_food_recalls.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: "1.11.0"
+created_at: 2026-12-19T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/biomixa/dify-fda-food-recalls
+verified: false
+network:
+  domains:
+    - api.fda.gov
